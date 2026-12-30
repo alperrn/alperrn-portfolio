@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Alperen Şahin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --accent: #0f766e;
+      --border: #e2e8f0;
+      --bg-page: #f1f5f9;
+      --bg-sheet: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-note {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #115e59;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+    }
+
+    /* A4 CV Sayfası */
+    .sheet {
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--bg-sheet);
+      padding: 18mm 18mm 16mm;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      border-radius: 6px;
+    }
+
+    /* Üst Başlık */
+    .cv-header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .cv-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .cv-role {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .cv-contact a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .cv-contact a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .sep {
+      color: #cbd5e1;
+    }
+
+    /* Bölümler */
+    .cv-section {
+      margin-bottom: 16px;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .summary-text {
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      text-align: left;
+    }
+
+    /* Eğitim & Proje Satırları */
+    .entry {
+      margin-bottom: 11px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 12.4px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .entry-links {
+      font-size: 11.8px;
+      margin-top: 2px;
+      color: var(--ink-muted);
+    }
+
+    .entry-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .entry-links a:hover {
+      text-decoration: underline;
+    }
+
+    .entry-list {
+      margin-top: 4px;
+      padding-left: 16px;
+      font-size: 12.4px;
+      color: var(--ink-secondary);
+    }
+
+    .entry-list li {
+      margin-bottom: 2px;
+    }
+
+    /* İki Sütunlu Alt Grid (Beceriler & Diller) */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .kv-list {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .kv-list li {
+      margin-bottom: 5px;
+    }
+
+    .kv-list strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 680px) {
+      .sheet {
+        padding: 20px 18px;
+        min-height: auto;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        max-width: none;
+        width: 210mm;
+        min-height: 297mm;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 15mm 16mm 14mm;
+      }
+
+      a {
+        color: var(--accent) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="toolbar-note">A4 PDF uyumlu CV önizlemesi — Yazdır penceresinden <strong>PDF olarak kaydet</strong> seçebilirsin.</span>
+    <div class="toolbar-actions">
+      <a href="index.html" class="btn btn-secondary">← Portfolyoya Dön</a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">PDF Olarak İndir / Yazdır</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <!-- Üst Bilgi -->
+    <header class="cv-header">
+      <h1 class="cv-name">Alperen Şahin</h1>
+      <p class="cv-role">Tıp Fakültesi 1. Sınıf Öğrencisi (SBÜ &amp; Bursa Uludağ Üniversitesi) • Python &amp; Web Geliştirme</p>
+      <div class="cv-contact">
+        <span>Nilüfer, Bursa (Görükle) — Aslen İstanbul</span>
+        <span class="sep">|</span>
+        <span>Doğum Tarihi: 1 Mart 2009</span>
+        <span class="sep">|</span>
+        <a href="mailto:012601053@ogr.uludag.edu.tr">012601053@ogr.uludag.edu.tr</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/alperrn" target="_blank" rel="noopener noreferrer">github.com/alperrn</a>
+        <span class="sep">|</span>
+        <a href="https://alperrn.github.io/alperrn-portfolio/" target="_blank" rel="noopener noreferrer">alperrn.github.io/alperrn-portfolio</a>
+      </div>
+    </header>
+
+    <!-- Özet -->
+    <section class="cv-section">
+      <h2 class="section-title">Özet</h2>
+      <p class="summary-text">
+        Sağlık Bilimleri Üniversitesi (SBÜ) öğrencisi olup misafir öğrenci olarak Bursa Uludağ Üniversitesi Tıp Fakültesi’nde eğitim gören 1. sınıf tıp öğrencisiyim. Tıp eğitimimi Python ve Front-end yazılım ilgimle birleştirerek günlük ve akademik süreçleri kolaylaştıran, verimli dijital çözümler üretmeyi hedefliyorum.
+      </p>
+    </section>
+
+    <!-- Eğitim -->
+    <section class="cv-section">
+      <h2 class="section-title">Eğitim</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Sağlık Bilimleri Üniversitesi (SBÜ) &amp; Bursa Uludağ Üniversitesi Tıp Fakültesi</span>
+          <span class="entry-date">Ağustos 2026 – Günümüz</span>
+        </div>
+        <div class="entry-sub">Tıp Doktorluğu (M.D.) — 1. Sınıf (2026–2027 Aktif Öğrenci)</div>
+        <ul class="entry-list">
+          <li>Asıl kaydı Sağlık Bilimleri Üniversitesi’nde (SBÜ) olup Bursa Uludağ Üniversitesi Tıp Fakültesi’nde (Görükle Kampüsü, Bursa) misafir öğrenci olarak eğitim görmekte ve diplomasını Bursa Uludağ Üniversitesi’nden alacaktır.</li>
+          <li><strong>Giriş Başarısı:</strong> 2026 YKS — Türkiye 10.495. sıra.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Doğan Cüceloğlu Fen Lisesi</span>
+          <span class="entry-date">Mezuniyet: Mayıs 2026</span>
+        </div>
+        <div class="entry-sub">Fen Lisesi Diploması</div>
+      </div>
+    </section>
+
+    <!-- Projeler -->
+    <section class="cv-section">
+      <h2 class="section-title">Projeler</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Şahin CNC Kurumsal Web Sitesi</span>
+          <span class="entry-date">Mart 2026 – Günümüz</span>
+        </div>
+        <div class="entry-links">
+          Canlı: <a href="https://albavakum.github.io/" target="_blank" rel="noopener noreferrer">https://albavakum.github.io/</a>
+        </div>
+        <ul class="entry-list">
+          <li>Kurumsal web sitesinin yayına alınması, güncellenmesi ve yönetilmesi.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Hata Defterim</span>
+          <span class="entry-date">Mart – Mayıs 2026</span>
+        </div>
+        <div class="entry-links">
+          Canlı: <a href="https://hatadefterim.vercel.app" target="_blank" rel="noopener noreferrer">https://hatadefterim.vercel.app</a> &nbsp;•&nbsp;
+          GitHub: <a href="https://github.com/alperrn/hatadefteri" target="_blank" rel="noopener noreferrer">https://github.com/alperrn/hatadefteri</a>
+        </div>
+        <ul class="entry-list">
+          <li>Sınav sorusu tarama, kırpma, ders bazlı arşivleme, PDF deneme üretme ve çalışma görevi takibi sağlayan web uygulaması (React/Vite, Supabase, TailwindCSS, Vercel).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">YKS İstasyonu</span>
+          <span class="entry-date">Mart 2026</span>
+        </div>
+        <div class="entry-links">
+          Canlı: <a href="https://alperrn.github.io/" target="_blank" rel="noopener noreferrer">https://alperrn.github.io/</a> &nbsp;•&nbsp;
+          GitHub: <a href="https://github.com/alperrn/alperrn.github.io" target="_blank" rel="noopener noreferrer">https://github.com/alperrn/alperrn.github.io</a>
+        </div>
+        <ul class="entry-list">
+          <li>Takvim senkronizasyonlu, çevrimdışı çalışabilen sınav hazırlık ve koçluk platformu.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">3D Kişisel Portfolyo Sitesi</span>
+          <span class="entry-date">Haziran 2026</span>
+        </div>
+        <div class="entry-links">
+          Canlı: <a href="https://alperrn.github.io/alperrn-portfolio/" target="_blank" rel="noopener noreferrer">https://alperrn.github.io/alperrn-portfolio/</a> &nbsp;•&nbsp;
+          GitHub: <a href="https://github.com/alperrn/alperrn-portfolio" target="_blank" rel="noopener noreferrer">https://github.com/alperrn/alperrn-portfolio</a>
+        </div>
+        <ul class="entry-list">
+          <li>Kişisel çalışmaların ve açık kaynak projelerin sergilendiği responsive 3 boyutlu portfolyo sitesi (HTML5 Canvas 3D, CSS3, JavaScript).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Beceriler & Diller -->
+    <div class="two-col">
+      <section class="cv-section">
+        <h2 class="section-title">Teknik Beceriler</h2>
+        <ul class="kv-list">
+          <li><strong>Programlama:</strong> Python</li>
+          <li><strong>Web / Front-end:</strong> HTML5, CSS3, JavaScript, React / Vite</li>
+          <li><strong>Araçlar &amp; Platformlar:</strong> Git, GitHub, Vercel, Supabase</li>
+        </ul>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="section-title">Yabancı Diller</h2>
+        <ul class="kv-list">
+          <li><strong>Türkçe:</strong> Anadil</li>
+          <li><strong>İngilizce:</strong> B2 (CELS B2)</li>
+          <li><strong>Japonca:</strong> Öğrenme aşamasında</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- İlgi Alanları -->
+    <section class="cv-section" style="margin-top: 14px;">
+      <h2 class="section-title">İlgi Alanları</h2>
+      <p class="summary-text">
+        Yazılım ve Front-end geliştirme, teknoloji ve bilgilendirici içerikler, oyun, gezi.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
