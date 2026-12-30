@@ -96,6 +96,12 @@
     });
   });
 
+  document.querySelectorAll('[data-here-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showToast('Zaten buradasınız 😄');
+    });
+  });
+
   /* 5. Scroll Reveal Animasyonu */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

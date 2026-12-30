@@ -343,6 +343,61 @@ button {
   background: rgba(255, 255, 255, 0.05);
 }
 
+/* "Zaten buradasınız" Hover Tooltip */
+.btn-here-tooltip {
+  position: relative;
+}
+
+.btn-here-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 20;
+}
+
+.btn-here-tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: #0f172a;
+  border-right: 1px solid rgba(16, 185, 129, 0.5);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 19;
+}
+
+.btn-here-tooltip:hover::after,
+.btn-here-tooltip:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.btn-here-tooltip:hover::before,
+.btn-here-tooltip:focus-visible::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) rotate(45deg);
+}
+
 /* Cam Kartlar & 3D Tilt */
 .glass-card,
 .profile-card {
