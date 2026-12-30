@@ -1,4 +1,4 @@
-# 🌐 Alperen Şahin — Kişisel 3D Portfolyo (`alperensahin.dev`)
+# 🌐 Alperen Şahin — Kişisel 3D Portfolyo
 
 HTML5 Canvas 3D arka plan küresi, 3D tilt kart efektleri, responsive tasarım ve tek sayfa A4 PDF CV desteği ile hazırlanmış kişisel portfolyo web sitesi.
 
