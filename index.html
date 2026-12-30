@@ -1,37 +1,475 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300&display=swap" rel="stylesheet"> 
-    <link rel="stylesheet" href="style.css">
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>alperensahin.dev</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Alperen Şahin — SBÜ & Bursa Uludağ Üniversitesi Tıp Fakültesi öğrencisi, Python ve web geliştirme meraklısı kişisel 3D portfolyo sitesi.">
+  <meta name="theme-color" content="#07090e">
+  <meta property="og:title" content="Alperen Şahin — alperensahin.dev">
+  <meta property="og:description" content="Tıp Öğrencisi (SBÜ & Bursa Uludağ Üniv.) • Python & Web Geliştirme • Hedef: JLPT N1 & JMLE">
+  <meta property="og:type" content="website">
+  <title>Alperen Şahin — alperensahin.dev</title>
+
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="dark">
-    <nav class="navbar">
-        <div class="navbar-item">
-           <p class="navbar-text">Repolarım</p>
-        </div>
+<body>
+  <!-- Arka Plan 3D Canvas & Işık Efektleri -->
+  <canvas id="bg-3d" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
 
-        <div class="navbar-item" style="right: 12.5%;">
-            <p class="navbar-text">Projelerim</p>
-        </div>
-        <a href="https://alperrn.github.io">
-            <div class="navbar-item" style="right:25%;">
-                <p class="navbar-text">Anasayfa</p>
-            </div>
-        </a>
-        <div class="navbar-title">
-            <h1>Alperen Şahin</h1>
-        </div>
-    </nav>
+  <!-- Üst Navigasyon -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#anasayfa" class="nav-brand" aria-label="Alperen Şahin Anasayfa">
+        <img src="img/logo.png" alt="Alperen Şahin" class="nav-avatar" width="34" height="34">
+        <span class="brand-text">alperensahin<span class="accent">.dev</span></span>
+      </a>
 
-    <div class="cv-short" >
-        <img src="img/logo.png" alt="Alperen" id="logocv">
-        <p style="padding: 5%;">Merhaba ben Alperen, Türkiyede yaşıyorum. Kendimi Front-end konusunda geliştiriyorum. Oyun oynamayı, Instangram ve Twitterdaki bilgilendirici postlara bakmayı, dışarıda gezmeyi severim.</p>
+      <nav class="nav-links" id="nav-links" aria-label="Ana menü">
+        <a href="#anasayfa" class="nav-link active">Anasayfa</a>
+        <a href="#hakkimda" class="nav-link">Hakkımda</a>
+        <a href="#egitim" class="nav-link">Eğitim</a>
+        <a href="#projeler" class="nav-link">Projelerim</a>
+        <a href="#repolar" class="nav-link">Repolarım</a>
+        <a href="#iletisim" class="nav-link nav-cta">İletişim</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
     </div>
+
+    <!-- Mobil Menü -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#anasayfa" class="mobile-link">Anasayfa</a>
+      <a href="#hakkimda" class="mobile-link">Hakkımda</a>
+      <a href="#egitim" class="mobile-link">Eğitim</a>
+      <a href="#projeler" class="mobile-link">Projelerim</a>
+      <a href="#repolar" class="mobile-link">Repolarım</a>
+      <a href="#iletisim" class="mobile-link mobile-cta">İletişim</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO BÖLÜMÜ -->
+    <section class="hero section" id="anasayfa">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>SBÜ &amp; Bursa Uludağ Üniv. Tıp Fakültesi • 1. Sınıf</span>
+          </div>
+
+          <h1 class="hero-title">
+            Merhaba, ben <span class="gradient-text">Alperen Şahin</span>.
+          </h1>
+
+          <p class="hero-subtitle">
+            Tıp eğitimimi <strong>Python</strong> ve <strong>Front-end</strong> yazılım ilgimle birleştirerek süreçleri kolaylaştıran verimli çözümler üretiyorum. Hedefim; <strong>JLPT N1</strong> ve <strong>JMLE</strong> ile Japonya’da uluslararası bir hekimlik kariyeri inşa etmek.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projeler" class="btn btn-primary">
+              <span>Projelerimi İncele</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://github.com/alperrn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a href="#iletisim" class="btn btn-ghost">İletişime Geç</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">10.495</span>
+              <span class="stat-label">2026 YKS Sıralaması</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">M.D.</span>
+              <span class="stat-label">Tıp Doktorluğu (1. Sınıf)</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">N1 / JMLE</span>
+              <span class="stat-label">Japonya Hekimlik Hedefi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Profil Kartı -->
+        <div class="hero-card-wrap reveal">
+          <div class="profile-card tilt-card" data-tilt>
+            <div class="profile-card-header">
+              <div class="avatar-ring">
+                <img src="img/logo.png" alt="Alperen Şahin profil görseli" class="profile-avatar" width="108" height="108">
+              </div>
+              <div class="profile-identity">
+                <h2>Alperen Şahin</h2>
+                <p class="mono-tag">@alperrn • Nilüfer, Bursa</p>
+              </div>
+            </div>
+
+            <p class="profile-bio">
+              Türkiye’de yaşıyorum. Tıp eğitimimin yanında Python ve Front-end geliştirme alanlarında kendimi geliştiriyorum. Oyun oynamayı, Instagram ve X’teki bilgilendirici içerikleri takip etmeyi ve dışarıda gezmeyi seviyorum.
+            </p>
+
+            <ul class="profile-meta-list">
+              <li>
+                <span class="meta-key">Doğum Tarihi</span>
+                <span class="meta-val">1 Mart 2009</span>
+              </li>
+              <li>
+                <span class="meta-key">Konum</span>
+                <span class="meta-val">Nilüfer, Bursa (Görükle) — Aslen İstanbul</span>
+              </li>
+              <li>
+                <span class="meta-key">E-posta</span>
+                <button type="button" class="meta-copy-btn" data-copy="012601053@ogr.uludag.edu.tr" title="E-postayı kopyala">
+                  <span>012601053@ogr.uludag.edu.tr</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </li>
+            </ul>
+
+            <div class="profile-tags">
+              <span class="chip chip-emerald">Tıp (M.D.)</span>
+              <span class="chip chip-cyan">Python</span>
+              <span class="chip">Front-end</span>
+              <span class="chip">JLPT N1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAKKIMDA & KARİYER HEDEFİ -->
+    <section class="section" id="hakkimda">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / HAKKIMDA</span>
+          <h2 class="section-title">Özet &amp; Kariyer Hedefi</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-main reveal">
+            <h3>Tıp + Yazılım + Uluslararası Vizyon</h3>
+            <p>
+              Sağlık Bilimleri Üniversitesi (SBÜ) öğrencisi olup misafir öğrenci olarak <strong>Bursa Uludağ Üniversitesi Tıp Fakültesi</strong>’nde eğitim gören 1. sınıf tıp öğrencisiyim. Tıp eğitimimi <strong>Python</strong> ve temel yazılım / Front-end ilgimle birleştirerek süreçleri kolaylaştıran, verimli çözümler üretmeyi hedefliyorum.
+            </p>
+            <p>
+              Uzun vadede Japonca yetkinliğimi mesleki seviyeye (<strong>JLPT N1</strong>) taşıyıp <strong>Japonya Tıbbi Lisanslama Sınavı’nı (JMLE)</strong> geçerek uluslararası bir hekimlik kariyeri inşa etmeyi amaçlıyorum.
+            </p>
+            <p class="about-personal">
+              Akademik ve yazılım çalışmalarımın dışında oyun oynamayı, Instagram ve X’teki bilgilendirici paylaşımları takip etmeyi ve dışarıda gezmeyi seviyorum.
+            </p>
+          </article>
+
+          <div class="skills-column reveal">
+            <div class="glass-card skill-card">
+              <div class="skill-card-head">
+                <span class="skill-icon" aria-hidden="true">🐍</span>
+                <h3>Teknik Beceriler</h3>
+              </div>
+              <div class="skill-list">
+                <div class="skill-group">
+                  <span class="skill-group-label">Programlama</span>
+                  <div class="tag-row">
+                    <span class="chip chip-emerald">Python</span>
+                  </div>
+                </div>
+                <div class="skill-group">
+                  <span class="skill-group-label">Web &amp; Front-end</span>
+                  <div class="tag-row">
+                    <span class="chip chip-cyan">HTML5 / CSS3</span>
+                    <span class="chip chip-cyan">JavaScript</span>
+                    <span class="chip">React / Vite</span>
+                    <span class="chip">Git &amp; GitHub</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card skill-card">
+              <div class="skill-card-head">
+                <span class="skill-icon" aria-hidden="true">🎯</span>
+                <h3>Dil &amp; Uzun Vadeli Hedefler</h3>
+              </div>
+              <div class="tag-row">
+                <span class="chip chip-emerald">Türkçe (Anadil)</span>
+                <span class="chip chip-cyan">Japonca (Hedef: JLPT N1)</span>
+                <span class="chip">JMLE (Japonya Tıbbi Lisanslama)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EĞİTİM & AKADEMİK BİLGİLER -->
+    <section class="section" id="egitim">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 / EĞİTİM</span>
+          <h2 class="section-title">Eğitim &amp; Akademik Bilgiler</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker active" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-date">Ağustos 2026 – Günümüz (2026–2027 Aktif Öğrenci)</span>
+                  <h3>Sağlık Bilimleri Üniversitesi (SBÜ) &amp; Bursa Uludağ Üniversitesi Tıp Fakültesi</h3>
+                  <p class="timeline-subtitle">Tıp Doktorluğu (M.D.) — 1. Sınıf</p>
+                </div>
+                <span class="highlight-pill">2026 YKS • 10.495. Sıra</span>
+              </div>
+              <p class="timeline-desc">
+                Asıl kaydım Sağlık Bilimleri Üniversitesi’nde (SBÜ) olup Bursa Uludağ Üniversitesi Tıp Fakültesi’nde (Görükle Kampüsü, Bursa) misafir öğrenci olarak eğitim görmekteyim; diplomamı Bursa Uludağ Üniversitesi’nden alacağım.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-date">Mezuniyet: Mayıs 2026</span>
+                  <h3>Doğan Cüceloğlu Fen Lisesi</h3>
+                  <p class="timeline-subtitle">Fen Lisesi Diploması</p>
+                </div>
+                <span class="chip">Mezun</span>
+              </div>
+              <p class="timeline-desc">
+                Fen ve matematik ağırlıklı lise eğitimimi tamamlayarak 2026 YKS’de Türkiye 10.495.’si oldum.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJELERİM -->
+    <section class="section" id="projeler">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 / PROJELERİM</span>
+          <h2 class="section-title">Öne Çıkan Projeler</h2>
+          <p class="section-desc">Web geliştirme, sınav hazırlık araçları ve kurumsal yayın süreçlerinde geliştirdiğim projeler.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Proje 1: Şahin CNC -->
+          <article class="glass-card project-card tilt-card reveal" data-tilt>
+            <div class="project-head">
+              <span class="project-date">Mart 2026 – Günümüz</span>
+              <span class="project-badge">Kurumsal Web</span>
+            </div>
+            <h3>Şahin CNC Kurumsal Web Sitesi</h3>
+            <p>
+              Şahin CNC için kurumsal web sitesinin yayına alınması, güncellenmesi ve yönetilmesi.
+            </p>
+            <div class="project-tags">
+              <span class="chip">Web</span>
+              <span class="chip">GitHub Pages</span>
+              <span class="chip">Yayın &amp; Yönetim</span>
+            </div>
+            <div class="project-links">
+              <a href="https://albavakum.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                <span>Canlı Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Proje 2: Hata Defterim -->
+          <article class="glass-card project-card tilt-card reveal" data-tilt>
+            <div class="project-head">
+              <span class="project-date">Mart – Mayıs 2026</span>
+              <span class="project-badge badge-emerald">Full-Stack Web</span>
+            </div>
+            <h3>Hata Defterim</h3>
+            <p>
+              Sınav sorusu tarama, kırpma, ders bazlı arşivleme, PDF deneme üretme ve çalışma görevi takibi sağlayan web uygulaması.
+            </p>
+            <div class="project-tags">
+              <span class="chip chip-emerald">React / Vite</span>
+              <span class="chip chip-cyan">Supabase</span>
+              <span class="chip">TailwindCSS</span>
+              <span class="chip">Vercel</span>
+            </div>
+            <div class="project-links">
+              <a href="https://hatadefterim.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                <span>Canlı Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <a href="https://github.com/alperrn/hatadefteri" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <span>GitHub Repo</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Proje 3: YKS İstasyonu -->
+          <article class="glass-card project-card tilt-card reveal" data-tilt>
+            <div class="project-head">
+              <span class="project-date">Mart 2026</span>
+              <span class="project-badge badge-cyan">Offline-First</span>
+            </div>
+            <h3>YKS İstasyonu</h3>
+            <p>
+              Takvim senkronizasyonlu, çevrimdışı çalışabilen sınav hazırlık ve koçluk platformu.
+            </p>
+            <div class="project-tags">
+              <span class="chip chip-cyan">Web App</span>
+              <span class="chip">Offline Destek</span>
+              <span class="chip">Takvim Senkronizasyonu</span>
+            </div>
+            <div class="project-links">
+              <a href="https://alperrn.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                <span>Canlı Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <a href="https://github.com/alperrn/alperrn.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <span>GitHub Repo</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Proje 4: 3D Kişisel Portfolyo -->
+          <article class="glass-card project-card tilt-card reveal" data-tilt>
+            <div class="project-head">
+              <span class="project-date">Haziran 2026</span>
+              <span class="project-badge">3D Portfolyo</span>
+            </div>
+            <h3>3D Kişisel Portfolyo Sitesi</h3>
+            <p>
+              Kişisel çalışmaların, akademik geçmişin ve açık kaynak projelerin sergilendiği interaktif 3 boyutlu portfolyo sitesi.
+            </p>
+            <div class="project-tags">
+              <span class="chip chip-emerald">HTML5 Canvas 3D</span>
+              <span class="chip chip-cyan">Responsive CSS</span>
+              <span class="chip">Vanilla JS</span>
+            </div>
+            <div class="project-links">
+              <a href="https://alperrn.github.io/alperrn-portfolio_will-be-updated/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                <span>Canlı Site</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+              <a href="https://github.com/alperrn/alperrn-portfolio_will-be-updated" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <span>GitHub Repo</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPOLARIM -->
+    <section class="section" id="repolar">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="section-kicker">04 / AÇIK KAYNAK</span>
+            <h2 class="section-title">GitHub Repolarım</h2>
+          </div>
+          <a href="https://github.com/alperrn?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+            Tüm Repoları Gör →
+          </a>
+        </div>
+
+        <div class="repos-grid" id="repos-grid">
+          <!-- JS ile canlı GitHub verisi yüklenir; API erişilemezse bu statik kartlar 0 hatayla görünür -->
+          <a href="https://github.com/alperrn/hatadefteri" target="_blank" rel="noopener noreferrer" class="glass-card repo-card reveal">
+            <div class="repo-top">
+              <span class="repo-name">hatadefteri</span>
+              <span class="repo-lang">JavaScript</span>
+            </div>
+            <p class="repo-desc">YKS/LGS hata arşivi, soru kırpma ve koçluk takip uygulaması.</p>
+          </a>
+
+          <a href="https://github.com/alperrn/alperrn.github.io" target="_blank" rel="noopener noreferrer" class="glass-card repo-card reveal">
+            <div class="repo-top">
+              <span class="repo-name">alperrn.github.io</span>
+              <span class="repo-lang">Web</span>
+            </div>
+            <p class="repo-desc">YKS İstasyonu — takvim senkronizasyonlu, çevrimdışı sınav hazırlık platformu.</p>
+          </a>
+
+          <a href="https://github.com/alperrn/alperrn-portfolio_will-be-updated" target="_blank" rel="noopener noreferrer" class="glass-card repo-card reveal">
+            <div class="repo-top">
+              <span class="repo-name">alperrn-portfolio_will-be-updated</span>
+              <span class="repo-lang">HTML / CSS / JS</span>
+            </div>
+            <p class="repo-desc">İnteraktif 3D kişisel portfolyo web sitesi.</p>
+          </a>
+
+          <a href="https://github.com/alperrn/arduino-sensor2graph" target="_blank" rel="noopener noreferrer" class="glass-card repo-card reveal">
+            <div class="repo-top">
+              <span class="repo-name">arduino-sensor2graph</span>
+              <span class="repo-lang">Python / Arduino</span>
+            </div>
+            <p class="repo-desc">Arduino sensör verilerini grafiklere dönüştüren araç.</p>
+          </a>
+
+          <a href="https://github.com/alperrn/noscope" target="_blank" rel="noopener noreferrer" class="glass-card repo-card reveal">
+            <div class="repo-top">
+              <span class="repo-name">noscope</span>
+              <span class="repo-lang">JavaScript</span>
+            </div>
+            <p class="repo-desc">Discord.js v12 ile geliştirilmiş Discord botu.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section class="section" id="iletisim">
+      <div class="container">
+        <div class="glass-card contact-card reveal">
+          <span class="section-kicker">05 / İLETİŞİM</span>
+          <h2 class="section-title">Birlikte İletişime Geçelim</h2>
+          <p class="contact-desc">
+            Projeler, yazılım fikirleri veya akademik iş birlikleri için bana doğrudan e-posta veya GitHub üzerinden ulaşabilirsin.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:012601053@ogr.uludag.edu.tr" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>012601053@ogr.uludag.edu.tr</span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-copy="012601053@ogr.uludag.edu.tr">
+              <span>E-postayı Kopyala</span>
+            </button>
+            <a href="https://github.com/alperrn" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span>github.com/alperrn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Alperen Şahin • <span class="mono-tag">alperensahin.dev</span></p>
+      <p class="footer-loc">Nilüfer, Bursa (Görükle) — Aslen İstanbul</p>
+    </div>
+  </footer>
+
+  <!-- Kopyalandı Bildirimi -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
