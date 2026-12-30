@@ -3,9 +3,9 @@
 HTML5 Canvas 3D arka plan küresi, 3D tilt kart efektleri, responsive tasarım ve tek sayfa A4 PDF CV desteği ile hazırlanmış kişisel portfolyo web sitesi.
 
 ## 🔗 Canlı Linkler
-- **Portfolyo:** https://alperrn.github.io/alperrn-portfolio/
-- **CV (HTML / Yazdırılabilir A4):** https://alperrn.github.io/alperrn-portfolio/cv.html
-- **CV (Doğrudan PDF):** https://alperrn.github.io/alperrn-portfolio/Alperen_Sahin_CV.pdf
+- **Portfolyo:** https://alperrn-portfolio.vercel.app
+- **CV (HTML / Yazdırılabilir A4):** https://alperrn-portfolio.vercel.app/cv.html
+- **CV (Doğrudan PDF):** https://alperrn-portfolio.vercel.app/Alperen_Sahin_CV.pdf
 
 ## ✨ Özellikler
 - **İnteraktif 3D Arka Plan:** Harici kütüphane gerektirmeyen hafif HTML5 Canvas 3D Fibonacci küre ağı.
