@@ -28,7 +28,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg-page);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
       padding: 24px 16px 48px;
       -webkit-font-smoothing: antialiased;
     }
@@ -51,6 +51,7 @@
     .toolbar-actions {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -92,7 +93,7 @@
       min-height: 297mm;
       margin: 0 auto;
       background: var(--bg-sheet);
-      padding: 18mm 18mm 16mm;
+      padding: 14mm 15mm 13mm;
       box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
       border-radius: 6px;
     }
@@ -100,32 +101,32 @@
     /* Üst Başlık */
     .cv-header {
       border-bottom: 2px solid var(--ink);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .cv-name {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       color: var(--ink);
       line-height: 1.15;
     }
 
     .cv-role {
-      font-size: 13.5px;
+      font-size: 12.6px;
       font-weight: 600;
       color: var(--accent);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .cv-contact {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: 10px;
-      font-size: 12px;
+      gap: 4px 12px;
+      margin-top: 7px;
+      font-size: 11.4px;
       color: var(--ink-secondary);
     }
 
@@ -145,7 +146,7 @@
 
     /* Bölümler */
     .cv-section {
-      margin-bottom: 16px;
+      margin-bottom: 11px;
     }
 
     .cv-section:last-child {
@@ -154,25 +155,25 @@
 
     .section-title {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+      padding-bottom: 3px;
+      margin-bottom: 7px;
     }
 
     .summary-text {
-      font-size: 12.8px;
+      font-size: 11.8px;
       color: var(--ink-secondary);
       text-align: left;
     }
 
-    /* Eğitim & Proje Satırları */
+    /* Eğitim, Deneyim & Proje Satırları */
     .entry {
-      margin-bottom: 11px;
+      margin-bottom: 8px;
     }
 
     .entry:last-child {
@@ -183,33 +184,33 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .entry-title {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .entry-date {
-      font-size: 11.8px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--ink-muted);
       white-space: nowrap;
     }
 
     .entry-sub {
-      font-size: 12.4px;
+      font-size: 11.6px;
       font-weight: 600;
       color: var(--ink-secondary);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .entry-links {
-      font-size: 11.8px;
-      margin-top: 2px;
+      font-size: 11px;
+      margin-top: 1px;
       color: var(--ink-muted);
     }
 
@@ -224,31 +225,31 @@
     }
 
     .entry-list {
-      margin-top: 4px;
-      padding-left: 16px;
-      font-size: 12.4px;
+      margin-top: 3px;
+      padding-left: 15px;
+      font-size: 11.5px;
       color: var(--ink-secondary);
     }
 
     .entry-list li {
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
     }
 
     /* İki Sütunlu Alt Grid (Beceriler & Diller) */
     .two-col {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 16px;
     }
 
     .kv-list {
       list-style: none;
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--ink-secondary);
     }
 
     .kv-list li {
-      margin-bottom: 5px;
+      margin-bottom: 3.5px;
     }
 
     .kv-list strong {
@@ -257,13 +258,13 @@
 
     @media (max-width: 680px) {
       .sheet {
-        padding: 20px 18px;
+        padding: 20px 16px;
         min-height: auto;
       }
 
       .two-col {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 12px;
       }
     }
 
@@ -276,7 +277,7 @@
       body {
         background: #ffffff;
         padding: 0;
-        line-height: 1.42;
+        line-height: 1.38;
       }
 
       .toolbar {
@@ -289,20 +290,7 @@
         min-height: auto;
         box-shadow: none;
         border-radius: 0;
-        padding: 13mm 15mm 12mm;
-      }
-
-      .cv-header {
-        padding-bottom: 10px;
-        margin-bottom: 13px;
-      }
-
-      .cv-section {
-        margin-bottom: 12px;
-      }
-
-      .entry {
-        margin-bottom: 8px;
+        padding: 11mm 14mm 10mm;
       }
 
       a {
@@ -313,10 +301,11 @@
 </head>
 <body>
   <div class="toolbar">
-    <span class="toolbar-note">A4 PDF uyumlu CV önizlemesi — Yazdır penceresinden <strong>PDF olarak kaydet</strong> seçebilirsin.</span>
+    <span class="toolbar-note">Tek sayfa A4 PDF uyumlu CV — doğrudan <strong>Alperen_Sahin_CV.pdf</strong> indirebilir veya yazdırabilirsin.</span>
     <div class="toolbar-actions">
       <a href="index.html" class="btn btn-secondary">← Portfolyoya Dön</a>
-      <button type="button" class="btn btn-primary" onclick="window.print()">PDF Olarak İndir / Yazdır</button>
+      <a href="Alperen_Sahin_CV.pdf" download class="btn btn-secondary">⬇ PDF İndir</a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Yazdır / PDF Kaydet</button>
     </div>
   </div>
 
@@ -324,7 +313,7 @@
     <!-- Üst Bilgi -->
     <header class="cv-header">
       <h1 class="cv-name">Alperen Şahin</h1>
-      <p class="cv-role">Tıp Fakültesi 1. Sınıf Öğrencisi (SBÜ &amp; Bursa Uludağ Üniversitesi) • Python &amp; Web Geliştirme</p>
+      <p class="cv-role">Tıp Fakültesi 1. Sınıf Öğrencisi (SBÜ &amp; Bursa Uludağ Üniversitesi) • Python, Web &amp; SolidCAD/CAM</p>
       <div class="cv-contact">
         <span>Nilüfer, Bursa (Görükle) — Aslen İstanbul</span>
         <span class="sep">|</span>
@@ -342,7 +331,7 @@
     <section class="cv-section">
       <h2 class="section-title">Özet</h2>
       <p class="summary-text">
-        Sağlık Bilimleri Üniversitesi (SBÜ) öğrencisi olup misafir öğrenci olarak Bursa Uludağ Üniversitesi Tıp Fakültesi’nde eğitim gören 1. sınıf tıp öğrencisiyim. Tıp eğitimimi Python ve Front-end yazılım ilgimle birleştirerek günlük ve akademik süreçleri kolaylaştıran, verimli dijital çözümler üretmeyi hedefliyorum.
+        Sağlık Bilimleri Üniversitesi (SBÜ) öğrencisi olup misafir öğrenci olarak Bursa Uludağ Üniversitesi Tıp Fakültesi’nde eğitim gören 1. sınıf tıp öğrencisiyim. Tıp eğitimimi Python, C/C++, Front-end yazılım ve SolidCAD/CAM becerilerimle birleştirerek akademik ve günlük süreçleri kolaylaştıran verimli çözümler üretmeyi hedefliyorum.
       </p>
     </section>
 
@@ -357,7 +346,7 @@
         </div>
         <div class="entry-sub">Tıp Doktorluğu (M.D.) — 1. Sınıf (2026–2027 Aktif Öğrenci)</div>
         <ul class="entry-list">
-          <li>Asıl kaydı Sağlık Bilimleri Üniversitesi’nde (SBÜ) olup Bursa Uludağ Üniversitesi Tıp Fakültesi’nde (Görükle Kampüsü, Bursa) misafir öğrenci olarak eğitim görmekte ve diplomasını Bursa Uludağ Üniversitesi’nden alacaktır.</li>
+          <li>Asıl kaydı Sağlık Bilimleri Üniversitesi’nde (SBÜ) olup temel tıp eğitimine Bursa Uludağ Üniversitesi Tıp Fakültesi’nde (Görükle Kampüsü, Bursa) misafir öğrenci olarak devam etmektedir.</li>
           <li><strong>Giriş Başarısı:</strong> 2026 YKS — Türkiye 10.495. sıra.</li>
         </ul>
       </div>
@@ -371,9 +360,38 @@
       </div>
     </section>
 
+    <!-- İş Deneyimi -->
+    <section class="cv-section">
+      <h2 class="section-title">İş Deneyimi</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Şahin CNC</span>
+          <span class="entry-date">CNC Freze &amp; CNC Torna Operatörü</span>
+        </div>
+        <ul class="entry-list">
+          <li>CNC freze operatörlüğü ve CNC torna operatörlüğü süreçlerinde görev alarak üretim ve SolidCAD/CAM iş akışlarında aktif deneyim kazandım.</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Projeler -->
     <section class="cv-section">
       <h2 class="section-title">Projeler</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Anatomi Terminoloji Sözlüğü</span>
+          <span class="entry-date">Aralık 2026</span>
+        </div>
+        <div class="entry-links">
+          Canlı: <a href="https://anatomi-sozlugu-pi.vercel.app" target="_blank" rel="noopener noreferrer">https://anatomi-sozlugu-pi.vercel.app</a> &nbsp;•&nbsp;
+          GitHub: <a href="https://github.com/alperrn/anatomi-sozlugu" target="_blank" rel="noopener noreferrer">https://github.com/alperrn/anatomi-sozlugu</a>
+        </div>
+        <ul class="entry-list">
+          <li>Kemik, eklem, kas, damar ve sinir sistemi slaytlarından derlenen 1.011 terimlik interaktif sözlük; Türkçe-duyarlı arama, favoriler ve Hızlı Tekrar (Flashcard) modu.</li>
+        </ul>
+      </div>
 
       <div class="entry">
         <div class="entry-head">
@@ -413,7 +431,7 @@
           GitHub: <a href="https://github.com/alperrn/yks-istasyonu" target="_blank" rel="noopener noreferrer">https://github.com/alperrn/yks-istasyonu</a>
         </div>
         <ul class="entry-list">
-          <li>Takvim senkronizasyonlu, çevrimdışı çalışabilen sınav hazırlık ve koçluk platformu.</li>
+          <li>Takvim senkronizasyonlu, çevrimdışı çalışabilen sınav hazırlık ve koçluk platformu (PWA).</li>
         </ul>
       </div>
 
@@ -437,9 +455,10 @@
       <section class="cv-section">
         <h2 class="section-title">Teknik Beceriler</h2>
         <ul class="kv-list">
-          <li><strong>Programlama:</strong> Python</li>
+          <li><strong>Programlama &amp; Gömülü:</strong> Python, C / C++, Arduino</li>
           <li><strong>Web / Front-end:</strong> HTML5, CSS3, JavaScript, React / Vite</li>
-          <li><strong>Araçlar &amp; Platformlar:</strong> Git, GitHub, Vercel, Supabase</li>
+          <li><strong>CAD / CAM &amp; Üretim:</strong> SolidCAD / CAM, CNC Freze &amp; Torna</li>
+          <li><strong>Araçlar:</strong> Git, GitHub, Vercel, Supabase</li>
         </ul>
       </section>
 
@@ -454,10 +473,10 @@
     </div>
 
     <!-- İlgi Alanları -->
-    <section class="cv-section" style="margin-top: 14px;">
+    <section class="cv-section" style="margin-top: 8px;">
       <h2 class="section-title">İlgi Alanları</h2>
       <p class="summary-text">
-        Yazılım ve Front-end geliştirme, teknoloji ve bilgilendirici içerikler, oyun, gezi.
+        Yazılım ve Front-end geliştirme, gömülü sistemler, teknoloji ve bilgilendirici içerikler, oyun, gezi.
       </p>
     </section>
   </main>
